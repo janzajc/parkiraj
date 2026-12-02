@@ -1,0 +1,40 @@
+.zemljevid {
+  border-radius: var(--zaobljenost);
+  overflow: hidden;
+  border: 1px solid var(--barva-crta);
+  position: relative;
+  z-index: 0;
+}
+
+.zemljevid__karta {
+  width: 100%;
+  height: 100%;
+}
+
+.zemljevid__oznaka {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--barva-glavna);
+  color: #fff;
+  border: 2px solid #fff;
+  font: 700 14px/1 var(--pisava);
+  box-shadow: 0 1px 6px rgb(0 0 0 / 0.35);
+}
+
+.zemljevid__oznaka--izbrana {
+  background: var(--barva-poudarek);
+  font-size: 17px;
+}
+
+.zemljevid__jaz {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--barva-ev);
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 8px rgb(26 115 232 / 0.2);
+}

@@ -1,0 +1,106 @@
+.parking-kartica {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--prehod), box-shadow var(--prehod);
+}
+
+.parking-kartica:hover,
+.parking-kartica:focus-within {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 22px rgb(0 0 0 / 0.1);
+}
+
+.parking-kartica__slika {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.parking-kartica__telo {
+  padding: var(--r-4);
+  display: grid;
+  gap: var(--r-2);
+}
+
+.parking-kartica__telo h3 {
+  margin: 0;
+  font-size: var(--vel-l);
+}
+
+.parking-kartica__kategorija {
+  display: flex;
+  align-items: center;
+  gap: var(--r-2);
+  margin: 0;
+  font-size: var(--vel-xs);
+  color: var(--barva-sivo);
+}
+
+.parking-kartica__st {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--barva-glavna);
+  color: #fff;
+  font-weight: 700;
+}
+
+.parking-kartica__povezava {
+  color: var(--barva-besedilo);
+  text-decoration: none;
+}
+
+/* Celotna kartica je klikljiva, povezava pa ostane edini fokusni element. */
+.parking-kartica__povezava::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.parking-kartica__povezava:hover {
+  color: var(--barva-glavna);
+}
+
+.parking-kartica__povezava:focus-visible {
+  outline: none;
+}
+
+.parking-kartica:has(.parking-kartica__povezava:focus-visible) {
+  outline: 3px solid var(--barva-poudarek);
+  outline-offset: 2px;
+}
+
+.parking-kartica__razdalja {
+  margin: 0;
+  font-weight: 600;
+}
+
+.parking-kartica__podatki {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--r-2);
+}
+
+.parking-kartica__lastnosti {
+  display: flex;
+  gap: var(--r-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--vel-xs);
+  color: var(--barva-sivo);
+}
+
+.parking-kartica__lastnosti:empty {
+  display: none;
+}
+
+.parking-kartica__lastnosti li {
+  border: 1px solid var(--barva-crta);
+  border-radius: 999px;
+  padding: 0.1rem 0.55rem;
+}

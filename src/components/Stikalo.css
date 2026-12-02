@@ -1,0 +1,17 @@
+.stikalo {
+  display: flex;
+  align-items: center;
+  gap: var(--r-2);
+  min-height: 2.75rem;
+}
+
+.stikalo__vnos {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--barva-glavna);
+  cursor: pointer;
+}
+
+.stikalo label {
+  cursor: pointer;
+}
