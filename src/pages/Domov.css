@@ -28,7 +28,7 @@
   counter-increment: korak;
   display: flex;
   gap: var(--r-3);
-  align-items: baseline;
+  align-items: center;
   background: var(--barva-povrsina);
   border: 1px solid var(--barva-crta);
   border-radius: var(--zaobljenost);
@@ -48,9 +48,6 @@
   font-weight: 700;
 }
 
-.stran .sporocilo {
-  margin-bottom: var(--r-4);
-}
 
 @media (min-width: 768px) {
   .domov-uvod {
@@ -68,7 +65,17 @@
   }
 }
 
+.domov__stanje {
+  margin-top: var(--r-3);
+  min-height: 3rem;
+}
+
 .domov__namig {
+  margin: 0;
   color: var(--barva-sivo);
   font-size: var(--vel-s);
+}
+
+.koraki p {
+  margin: 0;
 }

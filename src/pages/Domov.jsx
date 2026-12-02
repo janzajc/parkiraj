@@ -34,30 +34,41 @@ function Domov() {
     setNapaka('')
   }
 
-  // Najprej hitra (manj natančna) lokacija prek omrežja, nato še poskus z GPS.
+  // Lokacija prek omrežja/GPS. Lastna časovna omejitev poskrbi, da uporabnik vedno dobi odgovor,
+  // tudi če brskalnik (npr. pri blokirani lokaciji) sploh ne pokliče povratne funkcije.
   function najdi() {
     if (!navigator.geolocation) {
-      setStanje('napaka')
-      setNapaka('Tvoj brskalnik ne podpira določanja lokacije.')
+      napakaLokacije('Tvoj brskalnik ne podpira določanja lokacije.')
       return
     }
     setStanje('iscem')
-    const uspeh = (poz) => nastaviLokacijo({ lat: poz.coords.latitude, lng: poz.coords.longitude })
-    navigator.geolocation.getCurrentPosition(uspeh, (e) => {
-      if (e.code === 1) {
-        setStanje('napaka')
-        setNapaka(NAPAKE[1])
-        return
+    setNapaka('')
+    let koncano = false
+    const varovalo = setTimeout(() => {
+      if (!koncano) {
+        koncano = true
+        napakaLokacije(NAPAKE[3])
       }
-      navigator.geolocation.getCurrentPosition(
-        uspeh,
-        (e2) => {
-          setStanje('napaka')
-          setNapaka(NAPAKE[e2.code] ?? NAPAKE[2])
-        },
-        { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 },
-      )
-    }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 })
+    }, 10000)
+    navigator.geolocation.getCurrentPosition(
+      (poz) => {
+        clearTimeout(varovalo)
+        koncano = true
+        nastaviLokacijo({ lat: poz.coords.latitude, lng: poz.coords.longitude })
+      },
+      (e) => {
+        clearTimeout(varovalo)
+        if (koncano) return
+        koncano = true
+        napakaLokacije(NAPAKE[e.code] ?? NAPAKE[2])
+      },
+      { enableHighAccuracy: false, timeout: 9000, maximumAge: 300000 },
+    )
+  }
+
+  function napakaLokacije(besedilo) {
+    setStanje('napaka')
+    setNapaka(besedilo)
   }
 
   return (
@@ -73,12 +84,25 @@ function Domov() {
             <Gumb onClick={najdi} disabled={stanje === 'iscem'}>
               {stanje === 'iscem' ? 'Iščem tvojo lokacijo …' : 'Najdi mi parking'}
             </Gumb>
+            <div className="domov__stanje" aria-live="polite">
+              {stanje === 'napaka' ? (
+                <Sporocilo vrsta="napaka">
+                  {napaka} <strong>Klikni na zemljevid tam, kjer si,</strong> in pokažem najbližja parkirišča.
+                </Sporocilo>
+              ) : (
+                <p className="domov__namig">
+                  {stanje === 'najdeno'
+                    ? 'Lokacija ni prava? Klikni na zemljevid, kjer si.'
+                    : 'Lahko pa klikneš na zemljevid tam, kjer si.'}
+                </p>
+              )}
+            </div>
           </div>
           <Zemljevid
             parkirisca={najblizja.length ? najblizja : parkirisca}
             jaz={jaz}
             izbranoId={najblizja[0]?.id}
-            onKlik={stanje === 'napaka' || stanje === 'najdeno' ? nastaviLokacijo : undefined}
+            onKlik={nastaviLokacijo}
             visina={320}
             oznakaZemljevida="Zemljevid parkirišč"
           />
@@ -87,14 +111,6 @@ function Domov() {
 
       <section className="vsebnik stran" aria-labelledby="rezultati">
         <h2 id="rezultati">{najblizja.length ? 'Najbližja prosta parkirišča' : 'Kako deluje'}</h2>
-        {stanje === 'napaka' && (
-          <Sporocilo vrsta="napaka">
-            {napaka} Lahko pa klikneš na zemljevid tam, kjer si, in pokažem najbližja parkirišča.
-          </Sporocilo>
-        )}
-        {stanje === 'najdeno' && (
-          <p className="domov__namig">Lokacija ni prava? Klikni na zemljevid, kjer si.</p>
-        )}
         {najblizja.length > 0 ? (
           <div className="mreza">
             {najblizja.map((p, i) => (
@@ -104,13 +120,19 @@ function Domov() {
         ) : (
           <ol className="koraki">
             <li>
-              <strong>Pritisni »Najdi mi parking«</strong> in dovoli dostop do lokacije.
+              <p>
+                <strong>Pritisni »Najdi mi parking«</strong> in dovoli dostop do lokacije (ali klikni na zemljevid).
+              </p>
             </li>
             <li>
-              <strong>Poglej najbližja prosta mesta</strong> – razdalja, čas vožnje in cena.
+              <p>
+                <strong>Poglej najbližja prosta mesta</strong> – razdalja, čas vožnje in cena.
+              </p>
             </li>
             <li>
-              <strong>Izberi parkirišče</strong> in se s klikom na »Pelji me tja« odpelji do njega.
+              <p>
+                <strong>Izberi parkirišče</strong> in se s klikom na »Pelji me tja« odpelji do njega.
+              </p>
             </li>
           </ol>
         )}
