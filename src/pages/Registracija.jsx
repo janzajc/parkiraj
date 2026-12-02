@@ -26,7 +26,7 @@ function Registracija() {
     setNapake(n)
     setSporocilo(
       Object.keys(n).length
-        ? { vrsta: 'napaka', besedilo: n.pogoji && Object.keys(n).length === 1 ? n.pogoji : 'Obrazec vsebuje napake. Popravi označena polja.' }
+        ? { vrsta: 'napaka', besedilo: 'Obrazec vsebuje napake. Popravi označena polja.' }
         : { vrsta: 'info', besedilo: 'Registracija bo delovala po povezavi z bazo uporabnikov.' },
     )
   }
@@ -39,7 +39,7 @@ function Registracija() {
         <VnosnoPolje oznaka="Registrska številka" value={v.registrska} onChange={nastavi('registrska')} pomoc="Neobvezno, npr. CE AB-123" />
         <VnosnoPolje oznaka="Geslo" vrsta="password" autoComplete="new-password" value={v.geslo} onChange={nastavi('geslo')} napaka={napake.geslo} pomoc="Vsaj 8 znakov." />
         <VnosnoPolje oznaka="Ponovi geslo" vrsta="password" autoComplete="new-password" value={v.ponovi} onChange={nastavi('ponovi')} napaka={napake.ponovi} />
-        <Stikalo oznaka="Strinjam se s pogoji uporabe" checked={v.pogoji} onChange={nastavi('pogoji')} />
+        <Stikalo oznaka="Strinjam se s pogoji uporabe" checked={v.pogoji} onChange={nastavi('pogoji')} napaka={napake.pogoji} />
         {sporocilo && <Sporocilo vrsta={sporocilo.vrsta}>{sporocilo.besedilo}</Sporocilo>}
         <Gumb type="submit" sirok>
           Ustvari račun
