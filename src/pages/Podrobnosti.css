@@ -1,0 +1,62 @@
+.drobtine {
+  font-size: var(--vel-s);
+  color: var(--barva-sivo);
+  margin-bottom: var(--r-4);
+}
+
+.podrobnosti__kategorija {
+  color: var(--barva-sivo);
+  font-size: var(--vel-s);
+  margin-bottom: var(--r-1);
+}
+
+.podrobnosti__mreza {
+  display: grid;
+  gap: var(--r-4);
+  margin-top: var(--r-4);
+}
+
+.podrobnosti__levo {
+  display: grid;
+  gap: var(--r-4);
+}
+
+.podrobnosti__slika {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--zaobljenost);
+}
+
+.podrobnosti__podatki {
+  padding: var(--r-4);
+  align-self: start;
+}
+
+.podrobnosti__podatki dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--r-2) var(--r-4);
+  margin: 0 0 var(--r-4);
+}
+
+.podrobnosti__podatki dt {
+  color: var(--barva-sivo);
+}
+
+.podrobnosti__podatki dd {
+  margin: 0;
+  font-weight: 500;
+}
+
+.podrobnosti__gumbi {
+  display: grid;
+  gap: var(--r-2);
+  margin-bottom: var(--r-3);
+}
+
+@media (min-width: 768px) {
+  .podrobnosti__mreza {
+    grid-template-columns: 3fr 2fr;
+  }
+}

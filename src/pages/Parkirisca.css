@@ -1,0 +1,25 @@
+.seznam__glava {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--r-3);
+}
+
+.seznam__stevec {
+  color: var(--barva-sivo);
+  font-size: var(--vel-s);
+}
+
+.seznam__zemljevid {
+  margin-bottom: var(--r-4);
+}
+
+.seznam__prazno {
+  padding: var(--r-6) var(--r-4);
+  text-align: center;
+  background: var(--barva-povrsina);
+  border: 1px dashed var(--barva-crta);
+  border-radius: var(--zaobljenost);
+  color: var(--barva-sivo);
+}
