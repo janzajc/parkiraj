@@ -1,16 +1,87 @@
-# React + Vite
+# Parkiraj
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+**Parkiraj** je spletna aplikacija, ki voznikom v nekaj sekundah pokaže najbližja prosta parkirišča. Aplikacija prebere lokacijo naprave, parkirišča razvrsti po razdalji in pri vsakem prikaže oceno časa vožnje, ceno, zasedenost ter gumb za navigacijo do njega. Prikaže jih na zemljevidu OpenStreetMap.
 
-Currently, two official plugins are available:
+## Ciljni uporabniki
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Vozniki v mestih**, ki iščejo prosto parkirno mesto blizu cilja.
+- **Obiskovalci in turisti**, ki kraja ne poznajo in ne vedo, kje so parkirišča.
+- **Vozniki električnih vozil**, ki potrebujejo parkirišče s polnilnico.
+- **Upravljavci parkirišč**, ki bodo lahko dodajali in urejali podatke o svojih parkiriščih.
 
-## React Compiler
+## Načrtovane funkcionalnosti
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- [x] Iskanje najbližjih prostih parkirišč glede na lokacijo (gumb »Najdi mi parking«)
+- [x] Zemljevid z označenimi parkirišči in lokacijo uporabnika
+- [x] Izračun razdalje in ocena časa vožnje
+- [x] Seznam parkirišč z iskanjem, filtriranjem (kategorija, kraj, polnilnica, prosta mesta) in razvrščanjem
+- [x] Podrobnosti parkirišča z gumbom »Pelji me tja« (navigacija v Google Zemljevidih)
+- [x] Obrazec za dodajanje in urejanje parkirišča (videz in preverjanje vnosa)
+- [x] Prijava in registracija uporabnikov (videz in preverjanje vnosa)
+- [ ] Shranjevanje podatkov v bazo in prijava z uporabniškim računom
+- [ ] Zasedenost parkirišč v živo
+- [ ] Priljubljena parkirišča in zgodovina parkiranj
+- [ ] Števec časa in stroškov parkiranja
 
-## Expanding the Oxlint configuration
+## Strani
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+| Pot | Stran | Opis |
+| --- | --- | --- |
+| `/` | Domov | Gumb »Najdi mi parking«, zemljevid in tri najbližja prosta parkirišča |
+| `/parkirisca` | Seznam parkirišč | Mreža kartic z iskanjem, filtri in zemljevidom zadetkov |
+| `/parkirisca/:id` | Podrobnosti | Podatki o parkirišču, zemljevid, navigacija, urejanje |
+| `/parkirisca/novo` | Dodaj parkirišče | Obrazec za novo parkirišče |
+| `/parkirisca/:id/uredi` | Uredi parkirišče | Isti obrazec, izpolnjen s podatki izbranega parkirišča |
+| `/prijava` | Prijava | Obrazec za prijavo |
+| `/registracija` | Registracija | Obrazec za registracijo |
+| `*` | 404 | Stran za neobstoječe naslove |
+
+## Tehnologije
+
+- [React](https://react.dev/) + [Vite](https://vite.dev/)
+- [React Router](https://reactrouter.com/) za usmerjanje
+- [Leaflet](https://leafletjs.com/) in [React Leaflet](https://react-leaflet.js.org/) z zemljevidom [OpenStreetMap](https://www.openstreetmap.org/)
+- [Oxlint](https://oxc.rs/) za preverjanje kode
+
+## Struktura projekta
+
+```
+src/
+├── assets/       slike in ikone (SVG)
+├── components/   ponovno uporabne komponente (Gumb, Kartica, VnosnoPolje, Zemljevid …)
+├── data/         testni podatki (12 parkirišč)
+├── layouts/      skupna postavitev (Layout z glavo, nogo in Outlet)
+├── pages/        strani aplikacije
+├── utils/        pomožne funkcije (razdalja, filtriranje, zasedenost)
+├── App.jsx       poti (React Router)
+├── index.css     CSS spremenljivke in skupni slogi
+└── main.jsx      vstopna točka
+```
+
+## Namestitev in zagon
+
+Potrebuješ [Node.js](https://nodejs.org/) (različica 20 ali novejša).
+
+```bash
+# 1. Namesti odvisnosti
+npm install
+
+# 2. Zaženi razvojni strežnik
+npm run dev
+```
+
+Aplikacija se odpre na naslovu, ki ga izpiše ukaz (običajno http://localhost:5173).
+
+Drugi ukazi:
+
+```bash
+npm run lint     # preveri kodo
+npm run build    # izdela produkcijsko različico v mapo dist
+npm run preview  # zažene izdelano produkcijsko različico
+```
+
+> Brskalnik dovoli dostop do lokacije le na naslovu `localhost` ali prek povezave `https`.
+
+## Opomba o podatkih
+
+Podatki v mapi `src/data` so testni. Koordinate parkirišč so približne, cene in zasedenost pa so izmišljene. Obrazci podatke preverijo, ne shranijo pa jih, dokler aplikacija ni povezana z bazo.
