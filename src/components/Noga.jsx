@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom'
 import './Noga.css'
 
+const leto = new Date().getFullYear()
+
 function Noga() {
-  const leto = new Date().getFullYear()
   return (
     <footer className="noga">
       <div className="vsebnik noga__vrstica">

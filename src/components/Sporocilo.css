@@ -1,0 +1,21 @@
+.sporocilo {
+  padding: var(--r-3) var(--r-4);
+  border-radius: var(--r-2);
+  border-left: 4px solid;
+  font-size: var(--vel-s);
+}
+
+.sporocilo--napaka {
+  background: var(--barva-napaka-ozadje);
+  border-color: var(--barva-napaka);
+}
+
+.sporocilo--uspeh {
+  background: var(--barva-uspeh-ozadje);
+  border-color: var(--barva-glavna);
+}
+
+.sporocilo--info {
+  background: #eef3fb;
+  border-color: var(--barva-ev);
+}

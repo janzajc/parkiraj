@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import Gumb from '../components/Gumb'
 import './NeObstaja.css'
 
 function NeObstaja() {
@@ -7,9 +7,7 @@ function NeObstaja() {
       <p className="ne-obstaja__koda" aria-hidden="true">404</p>
       <h1>Te strani ni mogoče najti</h1>
       <p className="uvod">Naslov, ki ste ga vpisali, ne obstaja ali je bil odstranjen.</p>
-      <Link to="/" className="gumb gumb--glavni">
-        Nazaj na domačo stran
-      </Link>
+      <Gumb to="/">Nazaj na domačo stran</Gumb>
     </section>
   )
 }

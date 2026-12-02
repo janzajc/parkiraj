@@ -1,0 +1,7 @@
+.kartica {
+  background: var(--barva-povrsina);
+  border: 1px solid var(--barva-crta);
+  border-radius: var(--zaobljenost);
+  box-shadow: var(--senca);
+  overflow: hidden;
+}

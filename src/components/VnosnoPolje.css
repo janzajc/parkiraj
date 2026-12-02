@@ -1,0 +1,52 @@
+.polje {
+  display: grid;
+  gap: var(--r-1);
+}
+
+.polje__oznaka {
+  font-weight: 600;
+  font-size: var(--vel-s);
+}
+
+.polje__vnos {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--r-2) var(--r-3);
+  border: 1px solid #b8c4be;
+  border-radius: var(--r-2);
+  background: var(--barva-povrsina);
+  color: var(--barva-besedilo);
+  font: var(--vel-m) / 1.4 var(--pisava);
+  transition: border-color var(--prehod), box-shadow var(--prehod);
+}
+
+.polje__vnos:hover {
+  border-color: var(--barva-glavna);
+}
+
+.polje__vnos:focus-visible {
+  outline: none;
+  border-color: var(--barva-glavna);
+  box-shadow: 0 0 0 3px rgb(31 111 84 / 0.25);
+}
+
+.polje__vnos--napaka {
+  border-color: var(--barva-napaka);
+}
+
+textarea.polje__vnos {
+  resize: vertical;
+}
+
+.polje__pomoc {
+  margin: 0;
+  font-size: var(--vel-xs);
+  color: var(--barva-sivo);
+}
+
+.polje__napaka {
+  margin: 0;
+  min-height: 1.25em;
+  font-size: var(--vel-xs);
+  color: var(--barva-napaka);
+}
