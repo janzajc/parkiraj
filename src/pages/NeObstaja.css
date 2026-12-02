@@ -1,0 +1,13 @@
+.ne-obstaja {
+  text-align: center;
+  display: grid;
+  justify-items: center;
+}
+
+.ne-obstaja__koda {
+  font-size: clamp(5rem, 22vw, 9rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--barva-glavna);
+  margin: var(--r-4) 0;
+}

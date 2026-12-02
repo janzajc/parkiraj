@@ -1,0 +1,30 @@
+.noga {
+  background: var(--barva-besedilo);
+  color: #d5dcd8;
+  font-size: var(--vel-s);
+}
+
+.noga__vrstica {
+  display: grid;
+  gap: var(--r-1);
+  padding-top: var(--r-5);
+  padding-bottom: var(--r-5);
+}
+
+.noga p {
+  margin: 0;
+}
+
+.noga a {
+  color: #fff;
+}
+
+.noga a:hover {
+  color: #b9e3d2;
+}
+
+@media (min-width: 768px) {
+  .noga__vrstica {
+    grid-template-columns: 1fr auto;
+  }
+}

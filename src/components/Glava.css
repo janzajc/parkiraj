@@ -1,0 +1,25 @@
+.glava {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--barva-povrsina);
+  border-bottom: 1px solid var(--barva-crta);
+}
+
+.glava__vrstica {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 4rem;
+}
+
+.glava__logo {
+  display: flex;
+  align-items: center;
+  gap: var(--r-2);
+  font-weight: 800;
+  font-size: var(--vel-l);
+  color: var(--barva-besedilo);
+  text-decoration: none;
+  border-radius: var(--r-2);
+}

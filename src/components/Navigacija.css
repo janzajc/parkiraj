@@ -1,0 +1,100 @@
+.navigacija__gumb {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--barva-crta);
+  border-radius: var(--r-2);
+  background: var(--barva-povrsina);
+  cursor: pointer;
+  transition: background-color var(--prehod), border-color var(--prehod);
+}
+
+.navigacija__gumb:hover {
+  background: var(--barva-glavna-svetla);
+  border-color: var(--barva-glavna);
+}
+
+.hamburger {
+  display: grid;
+  gap: 5px;
+  width: 22px;
+}
+
+.hamburger span {
+  height: 2px;
+  background: var(--barva-besedilo);
+  border-radius: 2px;
+  transition: transform var(--prehod), opacity var(--prehod);
+}
+
+.hamburger--odprt span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.hamburger--odprt span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger--odprt span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.navigacija__seznam {
+  display: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  margin: 0;
+  padding: var(--r-2) var(--r-4) var(--r-4);
+  list-style: none;
+  background: var(--barva-povrsina);
+  border-bottom: 1px solid var(--barva-crta);
+  box-shadow: var(--senca);
+}
+
+.navigacija__seznam--odprt {
+  display: grid;
+  gap: var(--r-1);
+}
+
+.navigacija__povezava {
+  display: block;
+  padding: var(--r-3) var(--r-3);
+  border-radius: var(--r-2);
+  color: var(--barva-besedilo);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color var(--prehod), color var(--prehod);
+}
+
+.navigacija__povezava:hover {
+  background: var(--barva-glavna-svetla);
+  color: var(--barva-glavna-temna);
+}
+
+.navigacija__povezava.active {
+  background: var(--barva-glavna);
+  color: #fff;
+}
+
+@media (min-width: 768px) {
+  .navigacija__gumb {
+    display: none;
+  }
+
+  .navigacija__seznam {
+    display: flex;
+    position: static;
+    gap: var(--r-1);
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background: none;
+  }
+
+  .navigacija__povezava {
+    padding: var(--r-2) var(--r-3);
+  }
+}

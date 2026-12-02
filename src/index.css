@@ -1,1 +1,157 @@
+/* Enoten slog aplikacije – vse barve, pisave in razmiki so CSS spremenljivke. */
+:root {
+  --barva-glavna: #1f6f54;
+  --barva-glavna-temna: #165540;
+  --barva-glavna-svetla: #e8f2ee;
+  --barva-poudarek: #e8590c;
+  --barva-ev: #1a73e8;
+  --barva-besedilo: #16201c;
+  --barva-sivo: #5d6b65;
+  --barva-crta: #dfe6e2;
+  --barva-ozadje: #f6f8f7;
+  --barva-povrsina: #ffffff;
+  --barva-napaka: #c0362c;
+  --barva-napaka-ozadje: #fdecea;
+  --barva-uspeh-ozadje: #e6f4ec;
 
+  --pisava: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --vel-xs: 0.8125rem;
+  --vel-s: 0.9375rem;
+  --vel-m: 1rem;
+  --vel-l: 1.25rem;
+  --vel-xl: clamp(1.75rem, 5vw, 2.75rem);
+
+  --r-1: 0.25rem;
+  --r-2: 0.5rem;
+  --r-3: 0.75rem;
+  --r-4: 1rem;
+  --r-5: 1.5rem;
+  --r-6: 2.5rem;
+
+  --zaobljenost: 0.75rem;
+  --senca: 0 1px 3px rgb(0 0 0 / 0.08), 0 4px 14px rgb(0 0 0 / 0.05);
+  --prehod: 0.2s ease;
+  --sirina: 1200px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--pisava);
+  font-size: var(--vel-m);
+  line-height: 1.5;
+  color: var(--barva-besedilo);
+  background: var(--barva-ozadje);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.15;
+  margin: 0 0 var(--r-3);
+}
+
+h1 {
+  font-size: var(--vel-xl);
+}
+
+h2 {
+  font-size: var(--vel-l);
+}
+
+p {
+  margin: 0 0 var(--r-3);
+}
+
+a {
+  color: var(--barva-glavna);
+  transition: color var(--prehod);
+}
+
+a:hover {
+  color: var(--barva-glavna-temna);
+}
+
+:focus-visible {
+  outline: 3px solid var(--barva-poudarek);
+  outline-offset: 2px;
+}
+
+.vsebnik {
+  width: 100%;
+  max-width: var(--sirina);
+  margin: 0 auto;
+  padding: 0 var(--r-4);
+}
+
+.skrito {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.preskoci {
+  position: absolute;
+  left: var(--r-3);
+  top: -4rem;
+  z-index: 2000;
+  background: var(--barva-povrsina);
+  padding: var(--r-2) var(--r-3);
+  border-radius: var(--r-2);
+  transition: top var(--prehod);
+}
+
+.preskoci:focus {
+  top: var(--r-3);
+}
+
+.mreza {
+  display: grid;
+  gap: var(--r-4);
+  grid-template-columns: 1fr;
+}
+
+.stran {
+  padding: var(--r-5) 0 var(--r-6);
+}
+
+.uvod {
+  color: var(--barva-sivo);
+  max-width: 60ch;
+}
+
+@media (min-width: 768px) {
+  .mreza {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .vsebnik {
+    padding: 0 var(--r-5);
+  }
+}
+
+@media (min-width: 1280px) {
+  .mreza {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

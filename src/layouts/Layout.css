@@ -1,0 +1,13 @@
+.postavitev {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.postavitev__vsebina {
+  flex: 1;
+}
+
+.postavitev__vsebina:focus {
+  outline: none;
+}
