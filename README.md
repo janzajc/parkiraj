@@ -80,7 +80,7 @@ npm run build    # izdela produkcijsko različico v mapo dist
 npm run preview  # zažene izdelano produkcijsko različico
 ```
 
-> Brskalnik dovoli dostop do lokacije le na naslovu `localhost` ali prek povezave `https`.
+> Brskalnik dovoli dostop do lokacije le na naslovu `localhost` ali prek povezave `https`. Če lokacije ni mogoče določiti (npr. računalnik brez GPS), lahko na domači strani klikneš na zemljevid tam, kjer si.
 
 ## Opomba o podatkih
 

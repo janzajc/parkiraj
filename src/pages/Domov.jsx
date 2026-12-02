@@ -28,6 +28,13 @@ function Domov() {
       .slice(0, 3)
   }, [jaz])
 
+  function nastaviLokacijo(lokacija) {
+    setJaz(lokacija)
+    setStanje('najdeno')
+    setNapaka('')
+  }
+
+  // Najprej hitra (manj natančna) lokacija prek omrežja, nato še poskus z GPS.
   function najdi() {
     if (!navigator.geolocation) {
       setStanje('napaka')
@@ -35,17 +42,22 @@ function Domov() {
       return
     }
     setStanje('iscem')
-    navigator.geolocation.getCurrentPosition(
-      (poz) => {
-        setJaz({ lat: poz.coords.latitude, lng: poz.coords.longitude })
-        setStanje('najdeno')
-      },
-      (e) => {
+    const uspeh = (poz) => nastaviLokacijo({ lat: poz.coords.latitude, lng: poz.coords.longitude })
+    navigator.geolocation.getCurrentPosition(uspeh, (e) => {
+      if (e.code === 1) {
         setStanje('napaka')
-        setNapaka(NAPAKE[e.code] ?? NAPAKE[2])
-      },
-      { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 },
-    )
+        setNapaka(NAPAKE[1])
+        return
+      }
+      navigator.geolocation.getCurrentPosition(
+        uspeh,
+        (e2) => {
+          setStanje('napaka')
+          setNapaka(NAPAKE[e2.code] ?? NAPAKE[2])
+        },
+        { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 },
+      )
+    }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 })
   }
 
   return (
@@ -66,6 +78,7 @@ function Domov() {
             parkirisca={najblizja.length ? najblizja : parkirisca}
             jaz={jaz}
             izbranoId={najblizja[0]?.id}
+            onKlik={stanje === 'napaka' || stanje === 'najdeno' ? nastaviLokacijo : undefined}
             visina={320}
             oznakaZemljevida="Zemljevid parkirišč"
           />
@@ -74,7 +87,14 @@ function Domov() {
 
       <section className="vsebnik stran" aria-labelledby="rezultati">
         <h2 id="rezultati">{najblizja.length ? 'Najbližja prosta parkirišča' : 'Kako deluje'}</h2>
-        {stanje === 'napaka' && <Sporocilo vrsta="napaka">{napaka}</Sporocilo>}
+        {stanje === 'napaka' && (
+          <Sporocilo vrsta="napaka">
+            {napaka} Lahko pa klikneš na zemljevid tam, kjer si, in pokažem najbližja parkirišča.
+          </Sporocilo>
+        )}
+        {stanje === 'najdeno' && (
+          <p className="domov__namig">Lokacija ni prava? Klikni na zemljevid, kjer si.</p>
+        )}
         {najblizja.length > 0 ? (
           <div className="mreza">
             {najblizja.map((p, i) => (

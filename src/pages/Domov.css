@@ -67,3 +67,8 @@
     grid-template-columns: 1fr 1fr;
   }
 }
+
+.domov__namig {
+  color: var(--barva-sivo);
+  font-size: var(--vel-s);
+}

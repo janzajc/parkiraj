@@ -38,3 +38,7 @@
   border: 3px solid #fff;
   box-shadow: 0 0 0 8px rgb(26 115 232 / 0.2);
 }
+
+.zemljevid--izbira .leaflet-container {
+  cursor: crosshair;
+}

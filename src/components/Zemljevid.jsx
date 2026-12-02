@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { MapContainer, Marker, TileLayer, Tooltip, useMap } from 'react-leaflet'
+import { MapContainer, Marker, TileLayer, Tooltip, useMap, useMapEvents } from 'react-leaflet'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import './Zemljevid.css'
@@ -31,12 +31,18 @@ function PrilagodiPogled({ tocke }) {
   return null
 }
 
+// Posreduje klik na zemljevid (npr. za ročno izbiro lokacije).
+function KlikNaZemljevid({ onKlik }) {
+  useMapEvents({ click: (e) => onKlik({ lat: e.latlng.lat, lng: e.latlng.lng }) })
+  return null
+}
+
 // Zemljevid OpenStreetMap z oznakami parkirišč in (neobvezno) lokacijo uporabnika.
-function Zemljevid({ parkirisca, jaz, izbranoId, onIzberi, visina = 360, oznakaZemljevida }) {
+function Zemljevid({ parkirisca, jaz, izbranoId, onIzberi, onKlik, visina = 360, oznakaZemljevida }) {
   const tocke = [...parkirisca.map((p) => [p.lat, p.lng]), ...(jaz ? [[jaz.lat, jaz.lng]] : [])]
 
   return (
-    <div className="zemljevid" style={{ height: visina }} role="region" aria-label={oznakaZemljevida}>
+    <div className={`zemljevid${onKlik ? ' zemljevid--izbira' : ''}`} style={{ height: visina }} role="region" aria-label={oznakaZemljevida}>
       <MapContainer center={[46.15, 14.9]} zoom={8} scrollWheelZoom className="zemljevid__karta">
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
@@ -60,6 +66,7 @@ function Zemljevid({ parkirisca, jaz, izbranoId, onIzberi, visina = 360, oznakaZ
         ))}
         {jaz && <Marker position={[jaz.lat, jaz.lng]} icon={ikonaJaz} title="Tvoja lokacija" alt="Tvoja lokacija" zIndexOffset={2000} />}
         <PrilagodiPogled tocke={tocke} />
+        {onKlik && <KlikNaZemljevid onKlik={onKlik} />}
       </MapContainer>
     </div>
   )
