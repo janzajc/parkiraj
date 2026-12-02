@@ -1,0 +1,44 @@
+.obrazec-stran {
+  max-width: 760px;
+}
+
+.obrazec {
+  display: grid;
+  gap: var(--r-4);
+  padding: var(--r-4);
+}
+
+.obrazec fieldset {
+  display: grid;
+  gap: var(--r-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.obrazec legend {
+  font-weight: 700;
+  font-size: var(--vel-l);
+  margin-bottom: var(--r-2);
+}
+
+.obrazec__dva {
+  display: grid;
+  gap: var(--r-2) var(--r-3);
+}
+
+.obrazec__gumbi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--r-2);
+}
+
+@media (min-width: 768px) {
+  .obrazec {
+    padding: var(--r-5);
+  }
+
+  .obrazec__dva {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

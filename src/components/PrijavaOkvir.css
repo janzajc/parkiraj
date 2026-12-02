@@ -1,0 +1,53 @@
+.prijava-okvir {
+  max-width: 480px;
+}
+
+.prijava-okvir__zavihki {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--barva-crta);
+}
+
+.prijava-okvir__zavihki a {
+  padding: var(--r-3);
+  text-align: center;
+  font-weight: 600;
+  color: var(--barva-sivo);
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+  transition: color var(--prehod), border-color var(--prehod), background-color var(--prehod);
+}
+
+.prijava-okvir__zavihki a:hover {
+  background: var(--barva-glavna-svetla);
+  color: var(--barva-glavna-temna);
+}
+
+.prijava-okvir__zavihki a.active {
+  color: var(--barva-glavna);
+  border-bottom-color: var(--barva-glavna);
+}
+
+.prijava-okvir__telo {
+  padding: var(--r-5) var(--r-4);
+}
+
+.prijava-okvir__telo h1 {
+  font-size: 1.75rem;
+}
+
+.prijava-okvir__telo form {
+  display: grid;
+  gap: var(--r-2);
+}
+
+.prijava-okvir__telo .sporocilo {
+  margin-bottom: var(--r-2);
+}
+
+.prijava-okvir__opomba {
+  margin: var(--r-3) 0 0;
+  font-size: var(--vel-s);
+  color: var(--barva-sivo);
+  text-align: center;
+}
