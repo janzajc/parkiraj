@@ -1,7 +1,8 @@
 .parking-kartica {
   position: relative;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  align-items: start;
   transition: transform var(--prehod), box-shadow var(--prehod);
 }
 
@@ -12,20 +13,23 @@
 }
 
 .parking-kartica__slika {
-  width: 100%;
+  width: 80px;
+  height: auto;
   aspect-ratio: 16 / 9;
-  object-fit: cover;
+  margin: var(--r-3) 0 0 var(--r-3);
+  border-radius: var(--r-2);
 }
 
 .parking-kartica__telo {
-  padding: var(--r-4);
+  padding: var(--r-3) var(--r-4);
   display: grid;
-  gap: var(--r-2);
+  gap: var(--r-1);
+  align-content: start;
 }
 
 .parking-kartica__telo h3 {
   margin: 0;
-  font-size: var(--vel-l);
+  font-size: 1.0625rem;
 }
 
 .parking-kartica__kategorija {
