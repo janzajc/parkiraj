@@ -10,7 +10,7 @@ import NeObstaja from './pages/NeObstaja'
 
 function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Domov />} />

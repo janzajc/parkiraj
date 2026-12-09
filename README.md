@@ -82,6 +82,11 @@ npm run preview  # zažene izdelano produkcijsko različico
 
 > Brskalnik dovoli dostop do lokacije le na naslovu `localhost` ali prek povezave `https`. Če lokacije ni mogoče določiti (npr. računalnik brez GPS), lahko na domači strani klikneš na zemljevid tam, kjer si.
 
+## Objava
+
+Aplikacija se ob vsaki spremembi na veji `main` samodejno izdela in objavi na GitHub Pages (`.github/workflows/deploy.yml`):
+https://janzajc.github.io/parkiraj/
+
 ## Opomba o podatkih
 
 Podatki v mapi `src/data` so testni. Koordinate parkirišč so približne, cene in zasedenost pa so izmišljene. Obrazci podatke preverijo, ne shranijo pa jih, dokler aplikacija ni povezana z bazo.
