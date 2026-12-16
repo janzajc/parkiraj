@@ -68,6 +68,14 @@ function najblizjaUlica(t) {
   return naj
 }
 
+// Povezava do fotografije parkirišča, če jo ima zapis v OSM (neposredna slika ali datoteka na Wikimedia Commons).
+function urlFotografije(tags) {
+  if (/^https:\/\/\S+\.(jpe?g|png|webp)(\?\S*)?$/i.test(tags.image ?? '')) return tags.image
+  const datoteka = (tags.wikimedia_commons ?? '').match(/^File:(.+)$/)
+  if (datoteka) return `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(datoteka[1])}?width=800`
+  return null
+}
+
 function najblizje(seznam, t) {
   let naj = seznam[0]
   let d = Infinity
@@ -106,7 +114,8 @@ const zapisi = javna.map((e) => {
   const cena = tags.fee === 'no' ? 0 : tags.fee === 'yes' ? 1 : null
   const stMest = Number.parseInt(tags.capacity, 10)
   const ulica = najblizjaUlica(t)
-  // [id, lat, lng, kategorija, kraj, mesto, ulica, št. mest, plačljivo, polnilnica, pokrito, za stranke, ime, delovni čas]
+  const fotografija = urlFotografije(tags)
+  // [id, lat, lng, kategorija, kraj, mesto, ulica, št. mest, plačljivo, polnilnica, pokrito, za stranke, ime, delovni čas, fotografija]
   return [
     `${e.type[0]}${e.id}`,
     zaokrozi(t[0]),
@@ -122,6 +131,7 @@ const zapisi = javna.map((e) => {
     tags.access === 'customers' ? 1 : 0,
     tags.name ?? '',
     tags.opening_hours ?? '',
+    fotografija,
   ]
 })
 

@@ -5,7 +5,7 @@ import Kartica from '../components/Kartica'
 import Sporocilo from '../components/Sporocilo'
 import Zemljevid from '../components/Zemljevid'
 import ZnackaZasedenosti from '../components/ZnackaZasedenosti'
-import { najdiParkirisce, nazivKategorije, parkirisca } from '../data/parkirisca'
+import { najdiParkirisce, nazivKategorije, opisSlike, parkirisca } from '../data/parkirisca'
 import { oblikujCeno } from '../utils/razdalja'
 import './Podrobnosti.css'
 
@@ -45,7 +45,12 @@ function Podrobnosti() {
 
       <div className="podrobnosti__mreza">
         <div className="podrobnosti__levo">
-          <img src={p.slika} alt={`Ponazoritev: ${nazivKategorije(p.kategorija).toLowerCase()}`} className="podrobnosti__slika" />
+          <img src={p.slika} alt={opisSlike(p)}
+          onError={(e) => {
+            e.currentTarget.onerror = null
+            e.currentTarget.src = p.ponazoritev
+            e.currentTarget.alt = `Ponazoritev: ${nazivKategorije(p.kategorija).toLowerCase()}`
+          }} className="podrobnosti__slika" />
           <Zemljevid
             parkirisca={samoTo}
             vsa={parkirisca}
