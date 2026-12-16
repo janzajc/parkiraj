@@ -89,4 +89,12 @@ https://janzajc.github.io/parkiraj/
 
 ## Opomba o podatkih
 
-Podatki v mapi `src/data` so testni. Koordinate parkirišč so približne, cene in zasedenost pa so izmišljene. Obrazci podatke preverijo, ne shranijo pa jih, dokler aplikacija ni povezana z bazo.
+Aplikacija vsebuje vsa javna parkirišča v Sloveniji (16.060) iz [OpenStreetMap](https://www.openstreetmap.org/copyright) (© sodelavci OpenStreetMap, licenca ODbL). Zasebna parkirišča in parkirišča z dovolilnico so izpuščena. Vsakemu parkirišču so pripisani najbližji kraj, mesto in ulica, polnilnica pa, če je v bližini polnilna postaja.
+
+Podatke osvežiš z ukazom:
+
+```bash
+node scripts/pripravi-parkirisca.mjs
+```
+
+OpenStreetMap ne pozna trenutne zasedenosti, zato aplikacija prikaže število mest (če je znano), ne pa prostih mest. Obrazci podatke preverijo, ne shranijo pa jih, dokler aplikacija ni povezana z bazo.
