@@ -2,10 +2,11 @@ import { useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import Gumb from '../components/Gumb'
 import Kartica from '../components/Kartica'
+import SlikaParkirisca from '../components/SlikaParkirisca'
 import Sporocilo from '../components/Sporocilo'
 import Zemljevid from '../components/Zemljevid'
 import ZnackaZasedenosti from '../components/ZnackaZasedenosti'
-import { najdiParkirisce, nazivKategorije, opisSlike, parkirisca } from '../data/parkirisca'
+import { najdiParkirisce, nazivKategorije, parkirisca } from '../data/parkirisca'
 import { oblikujCeno } from '../utils/razdalja'
 import './Podrobnosti.css'
 
@@ -45,12 +46,7 @@ function Podrobnosti() {
 
       <div className="podrobnosti__mreza">
         <div className="podrobnosti__levo">
-          <img src={p.slika} alt={opisSlike(p)}
-          onError={(e) => {
-            e.currentTarget.onerror = null
-            e.currentTarget.src = p.ponazoritev
-            e.currentTarget.alt = `Ponazoritev: ${nazivKategorije(p.kategorija).toLowerCase()}`
-          }} className="podrobnosti__slika" />
+          <SlikaParkirisca parkirisce={p} className="podrobnosti__slika" velika />
           <Zemljevid
             parkirisca={samoTo}
             vsa={parkirisca}

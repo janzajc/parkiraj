@@ -50,7 +50,6 @@ export const parkirisca = osm.zapisi.map(([id, lat, lng, kat, kraj, mesto, ulica
     // Prava fotografija, če jo parkirišče ima v OSM, sicer ponazoritev kategorije.
     slika: fotografija ?? k.slika,
     fotografija: Boolean(fotografija),
-    ponazoritev: k.slika,
   }
   p.opis = opis(p)
   return p
@@ -61,8 +60,5 @@ export const MESTA = [...new Set(parkirisca.map((p) => p.mesto))].sort((a, b) =>
 
 const poId = new Map(parkirisca.map((p) => [p.id, p]))
 export const najdiParkirisce = (id) => poId.get(String(id))
-
-export const opisSlike = (p) =>
-  p.fotografija ? `Fotografija: ${p.naziv}` : `Ponazoritev: ${nazivKategorije(p.kategorija).toLowerCase()}`
 
 export const nazivKategorije = (id) => kategorijaPoId[id]?.naziv ?? id

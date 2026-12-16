@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom'
 import Kartica from './Kartica'
+import SlikaParkirisca from './SlikaParkirisca'
 import ZnackaZasedenosti from './ZnackaZasedenosti'
-import { nazivKategorije, opisSlike } from '../data/parkirisca'
+import { nazivKategorije } from '../data/parkirisca'
 import { casVoznje, oblikujCeno, oblikujRazdaljo } from '../utils/razdalja'
 import './ParkingKartica.css'
 
@@ -10,12 +11,7 @@ function ParkingKartica({ parkirisce, stevilka, razdalja }) {
   const p = parkirisce
   return (
     <Kartica as="article" className="parking-kartica">
-      <img src={p.slika} alt={opisSlike(p)}
-          onError={(e) => {
-            e.currentTarget.onerror = null
-            e.currentTarget.src = p.ponazoritev
-            e.currentTarget.alt = `Ponazoritev: ${nazivKategorije(p.kategorija).toLowerCase()}`
-          }} className="parking-kartica__slika" />
+      <SlikaParkirisca parkirisce={p} className="parking-kartica__slika" />
       <div className="parking-kartica__telo">
         <p className="parking-kartica__kategorija">
           {stevilka && <span className="parking-kartica__st">{stevilka}</span>}

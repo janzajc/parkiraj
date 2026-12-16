@@ -97,4 +97,6 @@ Podatke osvežiš z ukazom:
 node scripts/pripravi-parkirisca.mjs
 ```
 
+Slika vsakega parkirišča je satelitski posnetek njegove lokacije (Esri World Imagery), razen če ima parkirišče v OpenStreetMap pravo fotografijo.
+
 OpenStreetMap ne pozna trenutne zasedenosti, zato aplikacija prikaže število mest (če je znano), ne pa prostih mest. Obrazci podatke preverijo, ne shranijo pa jih, dokler aplikacija ni povezana z bazo.
