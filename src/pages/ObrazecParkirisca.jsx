@@ -5,7 +5,7 @@ import Stikalo from '../components/Stikalo'
 import Gumb from '../components/Gumb'
 import Kartica from '../components/Kartica'
 import Sporocilo from '../components/Sporocilo'
-import { KATEGORIJE, KRAJI, najdiParkirisce } from '../data/parkirisca'
+import { KATEGORIJE, najdiParkirisce } from '../data/parkirisca'
 import './Obrazec.css'
 
 const PRAZNO = {
@@ -28,7 +28,7 @@ function preveri(v) {
   if (v.naziv.trim().length < 3) n.naziv = 'Vpiši naziv (vsaj 3 znake).'
   if (v.opis.trim().length < 10) n.opis = 'Opis naj ima vsaj 10 znakov.'
   if (!v.kategorija) n.kategorija = 'Izberi kategorijo.'
-  if (!v.kraj) n.kraj = 'Izberi kraj.'
+  if (v.kraj.trim().length < 2) n.kraj = 'Vpiši kraj.'
   if (!v.naslov.trim()) n.naslov = 'Vpiši naslov.'
   if (v.lat === '' || Number(v.lat) < -90 || Number(v.lat) > 90) n.lat = 'Geografska širina mora biti med −90 in 90.'
   if (v.lng === '' || Number(v.lng) < -180 || Number(v.lng) > 180) n.lng = 'Geografska dolžina mora biti med −180 in 180.'
@@ -45,7 +45,7 @@ function ObrazecParkirisca() {
   const [vrednosti, setVrednosti] = useState(() => {
     if (!obstojece) return PRAZNO
     const zacetne = {}
-    for (const k of Object.keys(PRAZNO)) zacetne[k] = typeof obstojece[k] === 'number' ? String(obstojece[k]) : obstojece[k]
+    for (const k of Object.keys(PRAZNO)) zacetne[k] = typeof obstojece[k] === 'number' ? String(obstojece[k]) : (obstojece[k] ?? PRAZNO[k])
     return zacetne
   })
   const [napake, setNapake] = useState({})
@@ -96,14 +96,7 @@ function ObrazecParkirisca() {
               napaka={napake.kategorija}
               moznosti={[{ vrednost: '', naziv: 'Izberi …' }, ...KATEGORIJE.map((k) => ({ vrednost: k.id, naziv: k.naziv }))]}
             />
-            <VnosnoPolje
-              oznaka="Kraj *"
-              vrsta="select"
-              value={vrednosti.kraj}
-              onChange={nastavi('kraj')}
-              napaka={napake.kraj}
-              moznosti={[{ vrednost: '', naziv: 'Izberi …' }, ...KRAJI.map((k) => ({ vrednost: k, naziv: k }))]}
-            />
+            <VnosnoPolje oznaka="Kraj *" value={vrednosti.kraj} onChange={nastavi('kraj')} napaka={napake.kraj} autoComplete="address-level2" />
           </div>
         </fieldset>
 

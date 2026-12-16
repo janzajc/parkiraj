@@ -28,7 +28,7 @@ function ParkingKartica({ parkirisce, stevilka, razdalja }) {
         )}
         <div className="parking-kartica__podatki">
           <ZnackaZasedenosti prosta={p.prostaMesta} vsa={p.steviloMest} />
-          <strong>{oblikujCeno(p.cenaNaUro)}</strong>
+          <strong>{oblikujCeno(p.cenaNaUro, p.placljivo)}</strong>
         </div>
         <ul className="parking-kartica__lastnosti" aria-label="Lastnosti">
           {p.polnilnica && <li>Polnilnica</li>}

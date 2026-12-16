@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import Gumb from '../components/Gumb'
 import Sporocilo from '../components/Sporocilo'
 import Zemljevid from '../components/Zemljevid'
@@ -17,15 +18,17 @@ function Domov() {
   const [jaz, setJaz] = useState(null)
   const [stanje, setStanje] = useState('zacetek')
   const [napaka, setNapaka] = useState('')
+  const navigate = useNavigate()
+  const odpri = useCallback((id) => navigate(`/parkirisca/${id}`), [navigate])
 
-  // Prosta parkirišča, razvrščena od najbližjega.
+  // Parkirišča, ki niso polna, razvrščena od najbližjega.
   const najblizja = useMemo(() => {
     if (!jaz) return []
     return parkirisca
-      .filter((p) => p.prostaMesta > 0)
+      .filter((p) => p.prostaMesta !== 0)
       .map((p) => ({ ...p, razdalja: razdalja(jaz, p) }))
       .sort((a, b) => a.razdalja - b.razdalja)
-      .slice(0, 3)
+      .slice(0, 5)
   }, [jaz])
 
   function nastaviLokacijo(lokacija) {
@@ -76,10 +79,10 @@ function Domov() {
       <section className="domov-uvod">
         <div className="vsebnik domov-uvod__vrstica">
           <div>
-            <h1>Najbližje prosto parkirišče v nekaj sekundah</h1>
+            <h1>Najbližje parkirišče v nekaj sekundah</h1>
             <p className="uvod">
-              Parkiraj prebere tvojo lokacijo in pokaže prosta parkirišča, razvrščena po razdalji – brez izbiranja
-              kraja ali izhodišča.
+              Parkiraj prebere tvojo lokacijo in pokaže najbližja parkirišča izmed {parkirisca.length.toLocaleString('sl')}{' '}
+              javnih parkirišč po vsej Sloveniji – brez izbiranja kraja ali izhodišča.
             </p>
             <Gumb onClick={najdi} disabled={stanje === 'iscem'}>
               {stanje === 'iscem' ? 'Iščem tvojo lokacijo …' : 'Najdi mi parking'}
@@ -99,9 +102,11 @@ function Domov() {
             </div>
           </div>
           <Zemljevid
-            parkirisca={najblizja.length ? najblizja : parkirisca}
+            parkirisca={najblizja}
+            vsa={parkirisca}
             jaz={jaz}
             izbranoId={najblizja[0]?.id}
+            onIzberi={odpri}
             onKlik={nastaviLokacijo}
             visina={320}
             oznakaZemljevida="Zemljevid parkirišč"
@@ -110,7 +115,7 @@ function Domov() {
       </section>
 
       <section className="vsebnik stran" aria-labelledby="rezultati">
-        <h2 id="rezultati">{najblizja.length ? 'Najbližja prosta parkirišča' : 'Kako deluje'}</h2>
+        <h2 id="rezultati">{najblizja.length ? 'Najbližja parkirišča' : 'Kako deluje'}</h2>
         {najblizja.length > 0 ? (
           <div className="mreza">
             {najblizja.map((p, i) => (
@@ -126,7 +131,7 @@ function Domov() {
             </li>
             <li>
               <p>
-                <strong>Poglej najbližja prosta mesta</strong> – razdalja, čas vožnje in cena.
+                <strong>Poglej najbližja parkirišča</strong> – razdalja, čas vožnje, cena in število mest.
               </p>
             </li>
             <li>

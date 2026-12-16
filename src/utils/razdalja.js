@@ -22,7 +22,8 @@ export function oblikujRazdaljo(metri) {
   return `${(metri / 1000).toFixed(1).replace('.', ',')} km`
 }
 
-export function oblikujCeno(cena) {
+export function oblikujCeno(cena, placljivo) {
   if (cena === 0) return 'Brezplačno'
-  return `${cena.toFixed(2).replace('.', ',')} €/h`
+  if (typeof cena === 'number') return `${cena.toFixed(2).replace('.', ',')} €/h`
+  return placljivo ? 'Plačljivo' : 'Cena ni znana'
 }

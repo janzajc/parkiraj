@@ -1,11 +1,11 @@
-import { useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { useMemo, useState } from 'react'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import Gumb from '../components/Gumb'
 import Kartica from '../components/Kartica'
 import Sporocilo from '../components/Sporocilo'
 import Zemljevid from '../components/Zemljevid'
 import ZnackaZasedenosti from '../components/ZnackaZasedenosti'
-import { najdiParkirisce, nazivKategorije } from '../data/parkirisca'
+import { najdiParkirisce, nazivKategorije, parkirisca } from '../data/parkirisca'
 import { oblikujCeno } from '../utils/razdalja'
 import './Podrobnosti.css'
 
@@ -13,6 +13,8 @@ function Podrobnosti() {
   const { id } = useParams()
   const p = najdiParkirisce(id)
   const [obvestilo, setObvestilo] = useState('')
+  const navigate = useNavigate()
+  const samoTo = useMemo(() => (p ? [p] : []), [p])
 
   if (!p) {
     return (
@@ -35,6 +37,7 @@ function Podrobnosti() {
       <header className="podrobnosti__glava">
         <p className="podrobnosti__kategorija">
           {nazivKategorije(p.kategorija)} · {p.kraj}
+          {p.mesto !== p.kraj && ` (${p.mesto})`}
         </p>
         <h1>{p.naziv}</h1>
         <p className="uvod">{p.opis}</p>
@@ -43,20 +46,30 @@ function Podrobnosti() {
       <div className="podrobnosti__mreza">
         <div className="podrobnosti__levo">
           <img src={p.slika} alt={`Ponazoritev: ${nazivKategorije(p.kategorija).toLowerCase()}`} className="podrobnosti__slika" />
-          <Zemljevid parkirisca={[p]} izbranoId={p.id} visina={280} oznakaZemljevida={`Lokacija: ${p.naziv}`} />
+          <Zemljevid
+            parkirisca={samoTo}
+            vsa={parkirisca}
+            onIzberi={(drugo) => navigate(`/parkirisca/${drugo}`)}
+            izbranoId={p.id} visina={280} oznakaZemljevida={`Lokacija: ${p.naziv}`} />
         </div>
 
         <Kartica className="podrobnosti__podatki">
           <h2>Podatki</h2>
           <dl>
-            <dt>Zasedenost</dt>
+            <dt>Število mest</dt>
             <dd>
               <ZnackaZasedenosti prosta={p.prostaMesta} vsa={p.steviloMest} />
             </dd>
             <dt>Cena</dt>
-            <dd>{oblikujCeno(p.cenaNaUro)}</dd>
-            <dt>Naslov</dt>
+            <dd>{oblikujCeno(p.cenaNaUro, p.placljivo)}</dd>
+            <dt>Lokacija</dt>
             <dd>{p.naslov}</dd>
+            {p.zaStranke && (
+              <>
+                <dt>Dostop</dt>
+                <dd>Samo za stranke</dd>
+              </>
+            )}
             <dt>Delovni čas</dt>
             <dd>{p.delovniCas}</dd>
             <dt>Polnilnica</dt>

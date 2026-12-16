@@ -1,7 +1,7 @@
 import VnosnoPolje from './VnosnoPolje'
 import Stikalo from './Stikalo'
 import Gumb from './Gumb'
-import { KATEGORIJE, KRAJI } from '../data/parkirisca'
+import { KATEGORIJE, MESTA } from '../data/parkirisca'
 import { PRAZEN_FILTER } from '../utils/filter'
 import './IskanjeInFilter.css'
 
@@ -13,7 +13,7 @@ function IskanjeInFilter({ filter, onSpremeni }) {
   return (
     <form className="filter" role="search" aria-label="Iskanje parkirišč" onSubmit={(e) => e.preventDefault()}>
       <div className="filter__iskanje">
-        <VnosnoPolje oznaka="Iskanje" vrsta="search" placeholder="Ime, ulica ali kraj" value={filter.iskanje} onChange={nastavi('iskanje')} />
+        <VnosnoPolje oznaka="Iskanje" vrsta="search" placeholder="Ime ali kraj, npr. Šoštanj" value={filter.iskanje} onChange={nastavi('iskanje')} />
       </div>
       <VnosnoPolje
         oznaka="Kategorija"
@@ -23,11 +23,11 @@ function IskanjeInFilter({ filter, onSpremeni }) {
         moznosti={[{ vrednost: '', naziv: 'Vse kategorije' }, ...KATEGORIJE.map((k) => ({ vrednost: k.id, naziv: k.naziv }))]}
       />
       <VnosnoPolje
-        oznaka="Kraj"
+        oznaka="Mesto"
         vrsta="select"
-        value={filter.kraj}
-        onChange={nastavi('kraj')}
-        moznosti={[{ vrednost: '', naziv: 'Vsi kraji' }, ...KRAJI.map((k) => ({ vrednost: k, naziv: k }))]}
+        value={filter.mesto}
+        onChange={nastavi('mesto')}
+        moznosti={[{ vrednost: '', naziv: 'Vsa mesta' }, ...MESTA.map((k) => ({ vrednost: k, naziv: k }))]}
       />
       <VnosnoPolje
         oznaka="Razvrsti po"
@@ -36,13 +36,12 @@ function IskanjeInFilter({ filter, onSpremeni }) {
         onChange={nastavi('razvrsti')}
         moznosti={[
           { vrednost: 'naziv', naziv: 'Nazivu' },
-          { vrednost: 'cena', naziv: 'Ceni' },
-          { vrednost: 'prosta', naziv: 'Številu prostih mest' },
+          { vrednost: 'mest', naziv: 'Številu mest' },
         ]}
       />
       <div className="filter__stikala">
         <Stikalo oznaka="Samo s polnilnico" checked={filter.polnilnica} onChange={nastavi('polnilnica')} />
-        <Stikalo oznaka="Samo s prostimi mesti" checked={filter.samoProsta} onChange={nastavi('samoProsta')} />
+        <Stikalo oznaka="Samo brezplačna" checked={filter.brezplacno} onChange={nastavi('brezplacno')} />
         <Gumb varianta="obroba" onClick={() => onSpremeni(PRAZEN_FILTER)}>
           Počisti filtre
         </Gumb>
